@@ -93,7 +93,7 @@ export const ArcadeDashboard: React.FC<ArcadeDashboardProps> = ({
         <div className="bg-neutral-950/60 border border-neutral-800 rounded-xl p-3">
           <div className="flex items-center gap-1 text-[11px] text-neutral-400 font-medium">
             <Coins className="w-3.5 h-3.5 text-amber-400" />
-            <span>米奇硬幣</span>
+            <span>洛奇硬幣</span>
           </div>
           <div className="text-xl font-black font-mono text-amber-300 mt-1 tabular-nums">
             {coins}

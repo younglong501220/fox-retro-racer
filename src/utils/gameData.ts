@@ -15,8 +15,8 @@ export const CAR_SKINS: Record<string, CarSkin> = {
   },
   VINTAGE_1928: {
     id: 'VINTAGE_1928',
-    name: '1928 威利汽船風',
-    subtitle: 'Steamboat 1928',
+    name: '1928 威利老爺車風',
+    subtitle: 'Vintage 1928',
     bodyColor: '#e5e5e5',
     highlightColor: '#ffffff',
     stripeColor: '#1c1c1c',
@@ -76,14 +76,14 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
   {
     id: 'dodge_10',
     title: '敏捷避讓',
-    description: '單局成功閃避 10 輛皮特大卡車',
+    description: '單局成功閃避 10 輛惡霸大卡車',
     icon: '🚚',
     unlocked: false,
   },
   {
     id: 'collect_15_coins',
-    title: '米奇存錢筒',
-    description: '累積收集 15 枚金色米奇硬幣',
+    title: '洛奇存錢筒',
+    description: '累積收集 15 枚金色洛奇硬幣',
     icon: '🪙',
     unlocked: false,
   },

@@ -36,7 +36,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           className="text-base sm:text-lg font-black tracking-wider text-red-500 hover:text-red-400 transition-colors uppercase flex items-center gap-2"
         >
           <span className="text-xl">🏁</span>
-          <span>Mickey's Retro Racer</span>
+          <span>Rocky's Retro Racer</span>
         </a>
       </div>
 

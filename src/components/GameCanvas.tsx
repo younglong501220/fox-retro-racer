@@ -835,7 +835,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         c.translate(col.x, col.y + bob);
 
         if (col.type === 'coin') {
-          // Golden Mickey Coin
+          // Golden fox coin
           c.fillStyle = 'rgba(0, 0, 0, 0.25)';
           c.beginPath();
           c.ellipse(0, 16, 14, 5, 0, 0, Math.PI * 2);
@@ -855,8 +855,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           c.lineWidth = 1.5;
           c.stroke();
 
-          // Mickey Silhouette cutout inside coin
-          drawMickeySilhouette(c, 0, 0, 6, '#713f12', '#713f12');
+          // Fox emblem cutout inside coin
+          drawFoxEmblem(c, 0, 0, 6, '#713f12', '#713f12');
         } else if (col.type === 'nitro') {
           // Glowing Nitro canister
           c.fillStyle = 'rgba(56, 189, 248, 0.3)';
@@ -907,14 +907,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const g = gRef.current;
       for (const obs of g.obstacles) {
         if (obs.type === 'truck') {
-          drawPeteTruck(c, obs);
+          drawBullyTruck(c, obs);
         } else {
           drawOilSpill(c, obs);
         }
       }
     }
 
-    function drawPeteTruck(c: CanvasRenderingContext2D, obs: Obstacle) {
+    function drawBullyTruck(c: CanvasRenderingContext2D, obs: Obstacle) {
       c.save();
       c.translate(obs.x, obs.y);
 
@@ -933,14 +933,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         });
       });
 
-      // Dark Pete Truck Body
+      // Bully truck body
       c.fillStyle = '#1f242d';
       c.beginPath();
       c.roundRect(-24, -40, 48, 80, 6);
       c.fill();
 
       // Truck bed with hazard stripes / purple hood
-      c.fillStyle = '#581c87'; // Pete's iconic dark purple
+      c.fillStyle = '#3f6212'; // olive bully truck
       c.fillRect(-22, -38, 44, 24);
 
       c.fillStyle = '#111827';
@@ -1069,8 +1069,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       c.ellipse(0, 10, 13, 15, 0, 0, Math.PI * 2);
       c.fill();
 
-      // Mickey silhouette driver (head & big round ears!)
-      drawMickeySilhouette(c, 0, 10, 8, skin.headColor, skin.earColor);
+      // Fox driver (head & pointed ears)
+      drawFoxEmblem(c, 0, 10, 8, skin.headColor, skin.earColor);
 
       // Front headlights
       c.fillStyle = '#fef08a';
@@ -1098,32 +1098,34 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       c.restore();
     }
 
-    function drawMickeySilhouette(
-      c: CanvasRenderingContext2D, 
-      x: number, 
-      y: number, 
-      radius: number, 
-      headColor = '#111', 
+    // Fox-head emblem (original mascot): head, pointed ears, pale muzzle
+    function drawFoxEmblem(
+      c: CanvasRenderingContext2D,
+      x: number,
+      y: number,
+      radius: number,
+      headColor = '#111',
       earColor = '#111'
     ) {
       c.save();
+      c.fillStyle = earColor;
+      c.beginPath();
+      c.moveTo(x - radius * 0.95, y - radius * 0.2);
+      c.lineTo(x - radius * 0.7, y - radius * 1.45);
+      c.lineTo(x - radius * 0.05, y - radius * 0.75);
+      c.closePath();
+      c.moveTo(x + radius * 0.95, y - radius * 0.2);
+      c.lineTo(x + radius * 0.7, y - radius * 1.45);
+      c.lineTo(x + radius * 0.05, y - radius * 0.75);
+      c.closePath();
+      c.fill();
+
       c.fillStyle = headColor;
       c.beginPath();
-      c.arc(x, y, radius, 0, Math.PI * 2);
-      c.fill();
-
-      c.fillStyle = earColor;
-      const earRadius = radius * 0.58;
-      const earOffset = radius * 0.85;
-
-      // Left ear
-      c.beginPath();
-      c.arc(x - earOffset, y - earOffset * 0.75, earRadius, 0, Math.PI * 2);
-      c.fill();
-
-      // Right ear
-      c.beginPath();
-      c.arc(x + earOffset, y - earOffset * 0.75, earRadius, 0, Math.PI * 2);
+      c.moveTo(x - radius, y - radius * 0.3);
+      c.quadraticCurveTo(x, y - radius * 1.25, x + radius, y - radius * 0.3);
+      c.quadraticCurveTo(x + radius * 0.9, y + radius * 0.8, x, y + radius);
+      c.quadraticCurveTo(x - radius * 0.9, y + radius * 0.8, x - radius, y - radius * 0.3);
       c.fill();
       c.restore();
     }
@@ -1202,7 +1204,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         c.fillText(`🪙 ${coins}`, CW / 2, 50);
       }
 
-      // Chances (Mickey Head silhouettes)
+      // Chances (fox emblems)
       c.textAlign = 'right';
       c.fillStyle = '#facc15';
       c.font = 'bold 11px sans-serif';
@@ -1218,7 +1220,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           const hx = startX + i * 24;
           const hy = 44;
           const hasLife = i < lives;
-          drawMickeySilhouette(
+          drawFoxEmblem(
             c, 
             hx, 
             hy, 
@@ -1235,14 +1237,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       c.fillRect(0, 0, CW, CH);
 
       // Large Emblem
-      drawMickeySilhouette(c, CW / 2, CH * 0.28, 46, '#e52521', '#ffde59');
+      drawFoxEmblem(c, CW / 2, CH * 0.28, 46, '#f97316', '#c2410c');
 
       c.textAlign = 'center';
       c.shadowColor = '#e52521';
       c.shadowBlur = 16;
       c.fillStyle = '#ffde59';
       c.font = '900 32px sans-serif';
-      c.fillText("MICKEY'S", CW / 2, CH * 0.42);
+      c.fillText("ROCKY'S", CW / 2, CH * 0.42);
 
       c.fillStyle = '#ffffff';
       c.font = '900 26px sans-serif';
@@ -1251,7 +1253,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
       c.fillStyle = '#cbd5e1';
       c.font = '14px sans-serif';
-      c.fillText('閃避皮特的黑色大卡車與路面油漬！', CW / 2, CH * 0.54);
+      c.fillText('閃避惡霸的黑色大卡車與路面油漬！', CW / 2, CH * 0.54);
 
       // Action Start Button
       c.fillStyle = '#e52521';
@@ -1302,7 +1304,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       c.fillStyle = 'rgba(0, 0, 0, 0.85)';
       c.fillRect(0, 0, CW, CH);
 
-      drawMickeySilhouette(c, CW / 2, CH * 0.28, 38, '#475569', '#64748b');
+      drawFoxEmblem(c, CW / 2, CH * 0.28, 38, '#475569', '#64748b');
 
       c.textAlign = 'center';
       c.fillStyle = '#ef4444';

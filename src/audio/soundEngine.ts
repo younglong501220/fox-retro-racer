@@ -23,7 +23,7 @@ class SoundEngine {
   private bgmStep: number = 0;
 
   // Retro swing cartoon chiptune melody notes (Hz)
-  // Mickey Steamboat & Retro racer style upbeat swing tune in C Major
+  // Original upbeat swing racer tune in C major
   private readonly melody = [
     261.63, 329.63, 392.00, 523.25, // C E G C
     440.00, 392.00, 329.63, 261.63, // A G E C

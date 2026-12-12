@@ -8,7 +8,7 @@ import { GameCanvas } from './components/GameCanvas';
 import { TouchControls } from './components/TouchControls';
 import { HeaderBar } from './components/HeaderBar';
 import { ArcadeDashboard } from './components/ArcadeDashboard';
-import { MickeyFigure } from './components/MickeyFigure';
+import { RacerFigure } from './components/RacerFigure';
 import { AchievementsModal } from './components/AchievementsModal';
 import { HelpModal } from './components/HelpModal';
 import { 
@@ -32,7 +32,7 @@ export default function App() {
   // Stats & Progress
   const [score, setScore] = useState<number>(0);
   const [highScore, setHighScore] = useState<number>(() => {
-    const saved = localStorage.getItem('mickey_racer_hiscore');
+    const saved = (localStorage.getItem('rocky_racer_hiscore') ?? localStorage.getItem('mickey_racer_hiscore'));
     return saved ? parseInt(saved, 10) : 0;
   });
   const [lives, setLives] = useState<number>(3);
@@ -43,7 +43,7 @@ export default function App() {
 
   // Overall lifetime stats
   const [stats, setStats] = useState<GameStats>(() => {
-    const saved = localStorage.getItem('mickey_racer_stats');
+    const saved = (localStorage.getItem('rocky_racer_stats') ?? localStorage.getItem('mickey_racer_stats'));
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -62,7 +62,7 @@ export default function App() {
 
   // Achievements
   const [achievements, setAchievements] = useState<Achievement[]>(() => {
-    const saved = localStorage.getItem('mickey_racer_achievements');
+    const saved = (localStorage.getItem('rocky_racer_achievements') ?? localStorage.getItem('mickey_racer_achievements'));
     if (saved) {
       try {
         const parsed = JSON.parse(saved) as Achievement[];
@@ -100,18 +100,18 @@ export default function App() {
         }
         return a;
       });
-      localStorage.setItem('mickey_racer_achievements', JSON.stringify(next));
+      localStorage.setItem('rocky_racer_achievements', JSON.stringify(next));
       return next;
     });
   }, []);
 
   // Save HighScore & Stats
   useEffect(() => {
-    localStorage.setItem('mickey_racer_hiscore', highScore.toString());
+    localStorage.setItem('rocky_racer_hiscore', highScore.toString());
   }, [highScore]);
 
   useEffect(() => {
-    localStorage.setItem('mickey_racer_stats', JSON.stringify(stats));
+    localStorage.setItem('rocky_racer_stats', JSON.stringify(stats));
   }, [stats]);
 
   // Check achievements on score/coins change
@@ -199,11 +199,11 @@ export default function App() {
 
       {/* 2. Main Game Arena Layout */}
       <main className="flex-1 w-full max-w-6xl flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 p-2 sm:p-4 lg:p-6 relative">
-        {/* Arcade Cabinet Column with Top Mickey Marquee */}
+        {/* Arcade Cabinet Column with Top Rocky Marquee */}
         <div className="flex flex-col items-center w-full max-w-[480px]">
-          {/* Top Mickey Mascot Figure */}
+          {/* Top Rocky Mascot Figure */}
           <div className="mb-1 w-full flex flex-col items-center">
-            <MickeyFigure variant="standing" size="md" interactive={true} />
+            <RacerFigure variant="standing" size="md" interactive={true} />
           </div>
 
           {/* Arcade Cabinet Frame / Screen */}
@@ -319,7 +319,7 @@ export default function App() {
 
       {/* 3. Footer Bar */}
       <footer className="w-full py-3 px-6 text-center text-xs text-neutral-500 border-t border-neutral-900 shrink-0">
-        <span>© 2026 Mickey's Retro Racer · 經典復古極速賽車 · Pure Web Audio & Canvas</span>
+        <span>© 2026 Rocky's Retro Racer · 經典復古極速賽車 · Pure Web Audio & Canvas</span>
       </footer>
 
       {/* Modals */}

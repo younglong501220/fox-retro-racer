@@ -21,7 +21,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
             <div>
               <h2 className="text-lg font-bold text-white">賽道駕駛指南</h2>
               <p className="text-xs text-neutral-400">
-                掌握米老鼠的復古極速賽車技巧
+                掌握小狐狸洛奇的復古極速賽車技巧
               </p>
             </div>
           </div>
@@ -68,7 +68,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
               <div className="flex items-start gap-2.5">
                 <span className="text-xl">🚚</span>
                 <div>
-                  <strong className="text-rose-300 block">皮特的黑色大卡車</strong>
+                  <strong className="text-rose-300 block">惡霸的黑色大卡車</strong>
                   龐大沉重的大型卡車，同向行駛中。正面撞擊將重創賽車並扣除 1 條生命！成功閃避可獲得 +20 分獎勵。
                 </div>
               </div>
@@ -92,7 +92,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
               <div className="flex items-start gap-2.5">
                 <span className="text-xl">🪙</span>
                 <div>
-                  <strong className="text-amber-300 block">金色米奇硬幣 (+50 分)</strong>
+                  <strong className="text-amber-300 block">金色洛奇硬幣 (+50 分)</strong>
                   收集金幣增加總得分，並在成就獎章中累積收集數！
                 </div>
               </div>
