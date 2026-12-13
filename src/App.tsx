@@ -202,12 +202,13 @@ export default function App() {
         {/* Arcade Cabinet Column with Top Rocky Marquee */}
         <div className="flex flex-col items-center w-full max-w-[480px]">
           {/* Top Rocky Mascot Figure */}
-          <div className="mb-1 w-full flex flex-col items-center">
+          {/* 手機上隱藏吉祥物，讓賽道畫面直接出現在第一屏 */}
+          <div className="fr-mascot mb-1 w-full hidden sm:flex flex-col items-center">
             <RacerFigure variant="standing" size="md" interactive={true} />
           </div>
 
           {/* Arcade Cabinet Frame / Screen */}
-          <div className="relative w-full h-[75vh] min-h-[520px] max-h-[780px] bg-black rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.9)] border-4 border-red-600/80 ring-1 ring-yellow-400/40 arcade-bezel flex items-center justify-center">
+          <div className="fr-cabinet relative w-full h-[calc(100svh-90px)] min-h-[400px] sm:h-[75vh] sm:min-h-[520px] max-h-[780px] bg-black rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.9)] border-4 border-red-600/80 ring-1 ring-yellow-400/40 arcade-bezel flex items-center justify-center">
             {/* Game Canvas */}
             <GameCanvas
               gameState={gameState}

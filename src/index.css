@@ -44,3 +44,9 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(229, 37, 33, 0.8);
 }
+
+/* 手機橫放：吉祥物隱藏，賽道機台高度剛好一屏 */
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 600px) {
+  .fr-mascot { display: none !important; }
+  .fr-cabinet { height: calc(100svh - 76px) !important; min-height: 0 !important; max-width: calc((100svh - 76px) * 0.7); margin-left: auto; margin-right: auto; }
+}
